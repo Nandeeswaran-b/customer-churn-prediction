@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: churnguard-backend
+    env: python
+    plan: free # Render free tier
+    rootDirectory: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app -k uvicorn.workers.UvicornWorker -b 0.0.0.0:$PORT
+    envVars:
+      - key: SUPABASE_URL
+        placeholder: "Your Supabase Project URL"
+      - key: SUPABASE_KEY
+        placeholder: "Your Supabase Service API Key"
+      - key: USE_LOCAL_SQLITE
+        value: "false"
