@@ -17,7 +17,7 @@ SQLITE_DB_PATH = "customer_churn.db"
 _supabase_client = None
 
 def is_local_mode() -> bool:
-    if USE_LOCAL_SQLITE:
+    if os.getenv("USE_LOCAL_SQLITE", "false").lower() == "true":
         return True
     if not SUPABASE_URL or not SUPABASE_KEY or "your-project-id" in SUPABASE_URL:
         return True
@@ -200,7 +200,7 @@ def clear_table(table_name: str):
         return
         
     try:
-        client.table(table_name).delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+        client.table(table_name).delete().gt("created_at", "1970-01-01T00:00:00Z").execute()
     except Exception as e:
         print(f"Error clearing Supabase table {table_name}: {e}")
         print("Falling back to SQLite clear.")
