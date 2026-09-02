@@ -764,8 +764,8 @@ export default function App() {
         {/* Top Header */}
         <header className="header-row">
           <div>
-            <h1 className="main-title">ChurnGuard AI Dashboard</h1>
-            <p className="subtitle">Interactive retention analysis, explainable classifiers, and automated SQL ingestions.</p>
+            <h1 className="main-title">ChurnGuard Dashboard</h1>
+            <p className="subtitle">Retention analytics, customer risk monitoring, and recovery workflows built for real operations.</p>
           </div>
           
           <div style={{ display: 'flex', gap: '1rem' }}>
@@ -1468,7 +1468,7 @@ export default function App() {
 
                         {/* AI Email Campaign Assistant */}
                         <div style={{ borderTop: '1px solid var(--border-card)', paddingTop: '1.25rem', marginTop: '1.5rem' }}>
-                          <h4 style={{ fontSize: '0.95rem', color: 'var(--text-heading)', marginBottom: '0.75rem' }}>📧 AI Outreach Campaign Assistant</h4>
+                          <h4 style={{ fontSize: '0.95rem', color: 'var(--text-heading)', marginBottom: '0.75rem' }}>📧 Outreach Campaign Assistant</h4>
                           <button 
                             className="btn btn-secondary" 
                             style={{ fontSize: '0.85rem', padding: '0.5rem 1rem' }}
